@@ -52,6 +52,23 @@ resource "aws_iam_policy" "cluster_interaction_policy" {
           "cloudwatch:ListMetrics",
           "cloudwatch:GetMetricStatistics",
 
+          # WAF coverage domains: the hostnames of each protected resource and of what forwards to it.
+          "globalaccelerator:ListAccelerators",
+          "globalaccelerator:ListListeners",
+          "globalaccelerator:ListEndpointGroups",
+          "appsync:GetGraphqlApi",
+          "appsync:GetApi",
+          "appsync:ListDomainNames",
+          "appsync:GetApiAssociation",
+          "cognito-idp:DescribeUserPool",
+          "apprunner:DescribeService",
+          "apprunner:DescribeCustomDomains",
+          "amplify:GetApp",
+          "amplify:ListBranches",
+          "amplify:ListDomainAssociations",
+          "ec2:DescribeVerifiedAccessEndpoints",
+          "bedrock-agentcore:GetGateway",
+
           # WAF hits: find Web ACL log groups and manage log queries.
           "logs:DescribeLogGroups",
           "logs:StopQuery",
